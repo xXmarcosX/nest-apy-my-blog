@@ -1,6 +1,7 @@
-import { Body, Controller, Get, Post } from "@nestjs/common";
+import { Body, Controller, Get, Post, UseGuards } from "@nestjs/common";
 import { AuthService } from "./auth.service";
 import { LoginDto } from "./dto/login.dto";
+import { ThrottlerGuard } from "@nestjs/throttler";
 
 @Controller('auth')
 export class AuthController {
@@ -9,6 +10,7 @@ export class AuthController {
     private readonly service: AuthService
   ) {}
 
+  @UseGuards(ThrottlerGuard)
   @Post('login')
   async login(@Body() user: LoginDto) {
 
