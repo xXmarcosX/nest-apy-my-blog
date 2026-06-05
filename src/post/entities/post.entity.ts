@@ -1,7 +1,9 @@
+import { User } from 'src/user/entities/user.entity';
 import {
   Column,
   CreateDateColumn,
   Entity,
+  ManyToOne,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
@@ -35,6 +37,12 @@ export class Post {
   @UpdateDateColumn()
   updatedAt: Date;
 
+  @ManyToOne(() => User,
+    {
+      onDelete: 'CASCADE'
+    })
+  author: User
+
   constructor(
     title: string,
     slug: string,
@@ -43,6 +51,7 @@ export class Post {
     coverImageUrl: string,
     published: boolean,
     id: string,
+    author: User,
     createdAt: Date,
     updatedAt: Date
   ) {
@@ -51,8 +60,9 @@ export class Post {
     this.content = content;
     this.excerpt = excerpt;
     this.coverImageUrl = coverImageUrl;
-    this.published = published ?? false; 
+    this.published = published ?? false;
     this.id = id;
+    this.author = author
     this.createdAt = createdAt;
     this.updatedAt = updatedAt;
   }
