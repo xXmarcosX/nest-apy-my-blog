@@ -2,10 +2,8 @@ import { Controller, Get, Post, Body, Patch, Param, Delete, ParseIntPipe, UseGua
 import { UserService } from './user.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
-import { AuthGuard } from '@nestjs/passport';
 import { JwtAuthGuard } from 'src/guards/jwt-auth.guard';
 import type { AuthenticatedRequest } from 'src/types/authenticated-request';
-import { error } from 'console';
 import { UserResponseDto } from './dto/user-response.dto';
 import { UpdatePasswordDto } from './dto/update-password.dto';
 
@@ -37,6 +35,7 @@ export class UserController {
   async findLoggedUser(@Req() req: AuthenticatedRequest) {
     const user = await this.userService.findOne(req.user.id)
     
+    return user
   }
 
   @UseGuards(JwtAuthGuard)

@@ -1,0 +1,14 @@
+# UPLOAD ######################################################################
+
+### Upload Image
+# @name uploadImage
+POST http://localhost:3001/upload
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1NzEyNzE1OS1kM2RlLTQwODYtYTgxMC1hODEyNjlmYzQ3MzEiLCJpYXQiOjE3ODA2NjYyMjgsImV4cCI6MTc4MDc1MjYyOH0.grY2n1hZIRg4DRqtY9h0ijmju0z2feo_ZLz460LfvQU
+Content-Type: multipart/form-data; boundary=----BryenFormBoundary
+
+------BryenFormBoundary
+Content-Disposition: form-data; name="file"; filename="image.png"
+Content-Type: image/png
+
+< ./dev/images/logo-claro.jpg
+------BryenFormBoundary--
